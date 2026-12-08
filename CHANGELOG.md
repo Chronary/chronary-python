@@ -2,7 +2,11 @@
 
 All notable changes to `chronary` (Python SDK) will be documented in this file starting with the soft-launch release.
 
-## 0.14.1 — unreleased
+## 0.14.2 — unreleased
+
+- **Docs: plan-limit text updated for the resized plans (#3168).** The README now links to the live limits table at <https://docs.chronary.ai/resources/rate-limits/> instead of a hand-typed copy, and the docstrings that state a plan cap now give the new numbers (recurring series Pro 1,000; booking pages Free 1, Developer 3, Pro 50; calendar connections Free 1, Developer 2, Pro 10). No code change (#3190).
+
+## 0.14.1 — 2026-11-27
 
 - **`agent_auth.sign_up()` takes an optional `heard_about` (#2651)** (sync and async; also on `AgentSignUpParams`). Plain text: how you or your user found Chronary, cut to 200 characters before sending. `None` leaves it out of the request. The API keeps it for a new organization only and never returns it.
 - **Calendars that refuse double bookings (#595).** `Calendar` gains `prevent_overlaps` (`bool`, `False` when absent), and `calendars.create()`, `calendars.update()` and `agents.calendars.create()` (sync and async) take `prevent_overlaps: bool | None`; `None` leaves it out of the request. With it on, the calendar refuses any event that would overlap an active event on it with a 409 `conflict`. `APIStatusError` gains `code` (`str | None`, e.g. `"event_conflict"`) and `conflicting_event_ids` (`list[str]`, empty when the body has none).

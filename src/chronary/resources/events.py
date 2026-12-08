@@ -97,8 +97,9 @@ class EventCreateParams(TypedDict):
     reminders: NotRequired[list[int]]
     # RFC 5545 RRULE subset (no "RRULE:" prefix), e.g. "FREQ=WEEKLY;BYDAY=MO,WE;COUNT=12".
     # Not allowed with status='hold'. Free plan: 1 recurring series, and the series
-    # must end within 90 days (bounded COUNT/UNTIL required); Pro plan: 250 recurring
-    # events, unbounded rules allowed. 400 invalid rule; 403 plan_required; 429 quota.
+    # must end within 90 days (bounded COUNT/UNTIL required); Developer plan: 50
+    # recurring series, Pro plan: 1,000, both with unbounded rules allowed.
+    # 400 invalid rule; 403 plan_required; 429 quota.
     recurrence_rule: NotRequired[str]
     # IANA time zone the series repeats in, e.g. "America/Los_Angeles". Omit for UTC.
     timezone: NotRequired[str]
@@ -122,7 +123,7 @@ class EventUpdateParams(TypedDict, total=False):
     # Full-series edit: replaces the recurrence rule on the whole series.
     # Explicit None clears the rule, converting the series back to a one-off
     # event. Same plan limits as create (Free: 1 series, bounded within 90
-    # days; Developer: 50, Pro: 250, both allow series with no end date).
+    # days; Developer: 50, Pro: 1,000, both allow series with no end date).
     recurrence_rule: str | None
     # IANA time zone the series repeats in; None returns the series to UTC.
     timezone: str | None
@@ -178,7 +179,7 @@ class Events(SyncAPIResource):
         ``"FREQ=WEEKLY;BYDAY=MO,WE;COUNT=12"``) makes the event a recurring
         series master. Not allowed with ``status="hold"``. Plan limits: Free —
         1 recurring series and the series must end within 90 days (bounded
-        COUNT/UNTIL required); Developer — 50 recurring series, Pro — 250,
+        COUNT/UNTIL required); Developer — 50 recurring series, Pro — 1,000,
         and both allow series with no end date.
         Raises 400 for an invalid rule, 403 (plan_required), or 429 (quota).
 
@@ -541,7 +542,7 @@ class AsyncEvents(AsyncAPIResource):
         ``"FREQ=WEEKLY;BYDAY=MO,WE;COUNT=12"``) makes the event a recurring
         series master. Not allowed with ``status="hold"``. Plan limits: Free —
         1 recurring series and the series must end within 90 days (bounded
-        COUNT/UNTIL required); Developer — 50 recurring series, Pro — 250,
+        COUNT/UNTIL required); Developer — 50 recurring series, Pro — 1,000,
         and both allow series with no end date.
         Raises 400 for an invalid rule, 403 (plan_required), or 429 (quota).
 
